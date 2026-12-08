@@ -1,0 +1,226 @@
+/* WhiteSpace — tokens, tipografia e assets aplicados sobre o layout existente.
+   Não redesenha colunas, fluxos ou componentes. A cor cromática sai do chrome
+   e do fundo; profundidade continua em superfície, borda, sombra e blur. */
+
+@font-face {
+  font-family: "Urbanist";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/app/fonts/urbanist-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Urbanist";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/app/fonts/urbanist-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Urbanist";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/app/fonts/urbanist-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Nunito Sans";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("/app/fonts/nunito-sans-latin-300-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Nunito Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/app/fonts/nunito-sans-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Nunito Sans";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/app/fonts/nunito-sans-latin-500-normal.woff2") format("woff2");
+}
+
+:root {
+  --font-display: "Urbanist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-display);
+  --font-sans: "Nunito Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-emphasis: "Urbanist", "Nunito Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-brand: var(--font-emphasis);
+  --font-chat: var(--font-sans);
+  --font-mono: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --text-display: 2rem;
+  --text-display-sm: 1.625rem;
+  --text-title: 1.125rem;
+  --text-subtitle: 0.9375rem;
+  --text-body: 0.875rem;
+  --text-body-sm: 0.8125rem;
+  --text-label: 0.75rem;
+  --text-meta: 0.6875rem;
+  --text-eyebrow: 0.625rem;
+  --text-mono: 0.75rem;
+  --leading-display: 1.12;
+  --leading-title: 1.28;
+  --leading-body: 1.55;
+  --leading-chat: 1.6;
+  --weight-light: 300;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --tracking-display: -0.02em;
+  --tracking-title: -0.015em;
+  --tracking-body: -0.01em;
+
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+  --card: #ffffff;
+  --card-foreground: #0a0a0a;
+  --primary: hsl(240 5.9% 10%);
+  --primary-foreground: #ffffff;
+  --primary-graphite: #383838;
+  --muted-foreground: #52525b;
+  --ink-soft: rgba(10, 10, 10, 0.7);
+  --accent: #f4f4f5;
+  --accent-foreground: #0a0a0a;
+  --border: #e4e4e7;
+  --input: #e4e4e7;
+  --ring: #0a0a0a;
+  --surface: #ffffff;
+  --surface-page: #ffffff;
+  --surface-well: #f4f4f5;
+  --surface-chrome: #ffffff;
+  --surface-panel: #ffffff;
+  --surface-overlay: #ffffff;
+  --surface-sunken: #f4f4f5;
+  --surface-line: #e4e4e7;
+  --surface-hairline: #ececee;
+  --glass-fill: rgba(255, 255, 255, 0.22);
+  --glass-fill-strong: rgba(255, 255, 255, 0.72);
+  --glass-stroke: rgba(255, 255, 255, 0.92);
+  --glass-edge: rgba(255, 255, 255, 0.72);
+  --glass-highlight: rgba(255, 255, 255, 0.92);
+  --glass-border: rgba(255, 255, 255, 0.72);
+  --header-glass: rgba(255, 255, 255, 0.86);
+  --blur-glass: 14px;
+  --destructive: #0a0a0a;
+  --destructive-foreground: #ffffff;
+
+  --spectrum-rose: #d4d4d8;
+  --spectrum-peach: #a1a1aa;
+  --spectrum-lime: #71717a;
+  --spectrum-sky: #52525b;
+  --spectrum-lilac: #3f3f46;
+  --atmos-1: #f4f4f5;
+  --atmos-2: #ececee;
+  --atmos-3: #e4e4e7;
+  --iris-rose: #52525b;
+  --iris-peach: #71717a;
+  --iris-lime: #a1a1aa;
+  --iris-sky: #3f3f46;
+  --iris-lilac: #27272a;
+  --iris-mix: 0%;
+}
+
+body,
+button,
+input,
+textarea,
+select {
+  font-family: var(--font-sans);
+  letter-spacing: var(--tracking-body);
+}
+
+h1,
+h2,
+h3,
+.dg-brand,
+.brand,
+.brand-full,
+.brand-short {
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: var(--tracking-display);
+}
+
+strong,
+b,
+.wsm-service-label,
+.wsm-mobile-title {
+  font-family: var(--font-emphasis);
+  font-weight: 500;
+}
+
+code,
+pre,
+kbd,
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.dg-brand,
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-mark {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  flex: none;
+}
+
+.dg-atmos__cloud,
+.atmos-cloud {
+  background: #f4f4f5 !important;
+  filter: blur(64px) grayscale(1) !important;
+}
+
+.dg-atmos,
+.atmos,
+body {
+  background-color: var(--background);
+  background-image: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #1a1a1e;
+    --foreground: #f4f4f5;
+    --card: rgba(255, 255, 255, 0.08);
+    --card-foreground: #f4f4f5;
+    --primary: #f4f4f5;
+    --primary-foreground: #141416;
+    --muted-foreground: #a1a1aa;
+    --accent: rgba(255, 255, 255, 0.08);
+    --accent-foreground: #f4f4f5;
+    --border: rgba(255, 255, 255, 0.14);
+    --surface-page: #1a1a1e;
+    --surface-well: rgba(255, 255, 255, 0.045);
+    --surface-panel: rgba(255, 255, 255, 0.08);
+    --glass-fill: rgba(255, 255, 255, 0.05);
+    --destructive: #f4f4f5;
+    --destructive-foreground: #141416;
+    --atmos-1: #2a2a2e;
+    --atmos-2: #323236;
+    --atmos-3: #3a3a3e;
+    --spectrum-rose: #d4d4d8;
+    --spectrum-peach: #a1a1aa;
+    --spectrum-lime: #71717a;
+    --spectrum-sky: #52525b;
+    --spectrum-lilac: #3f3f46;
+    --iris-rose: #a1a1aa;
+    --iris-peach: #d4d4d8;
+    --iris-lime: #71717a;
+    --iris-sky: #52525b;
+    --iris-lilac: #e4e4e7;
+    --iris-mix: 0%;
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "classificacao_encontro",
+  "strict": true,
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["tipo", "formato_recomendado", "presenca_informantes",
+                 "sinais", "confianca", "observacao"],
+    "properties": {
+      "tipo": {
+        "type": "string",
+        "enum": ["inicial", "evolucao", "retorno", "intercorrencia"]
+      },
+      "formato_recomendado": {
+        "type": "string",
+        "enum": ["SOAP", "BIRP"]
+      },
+      "presenca_informantes": { "type": "boolean" },
+      "sinais": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["citacao", "falante"],
+          "properties": {
+            "citacao": { "type": "string", "minLength": 1 },
+            "falante": { "type": "string", "minLength": 1 }
+          }
+        }
+      },
+      "confianca": { "type": "number", "minimum": 0, "maximum": 1 },
+      "observacao": { "type": "string" }
+    }
+  }
+}

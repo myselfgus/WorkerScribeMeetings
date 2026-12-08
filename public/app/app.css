@@ -1,0 +1,619 @@
+/* WSM Application Stylesheet — Design System NovoCOR */
+
+:root {
+  --wsm-col-gap: var(--space-6);
+  --wsm-padding-h: var(--space-8);
+}
+
+@media (max-width: 699px) {
+  :root {
+    --wsm-padding-h: var(--space-4);
+  }
+}
+
+/* ---------- Estrutura Geral ---------- */
+.wsm-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.wsm-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.wsm-brand-wrap {
+  display: flex;
+  align-items: center;
+}
+
+@media (max-width: 699px) {
+  .dg-brand {
+    font-size: 22px;
+  }
+}
+
+.wsm-header-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.wsm-service-label {
+  font-family: var(--font-emphasis);
+  font-size: 14px;
+  color: var(--muted-foreground);
+  font-weight: 400;
+}
+
+@media (max-width: 699px) {
+  .wsm-service-label {
+    display: none;
+  }
+}
+
+.wsm-status-pill {
+  height: 2rem;
+  padding: 0 var(--space-3);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.wsm-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--muted-foreground);
+  transition: background-color 0.3s ease;
+}
+
+.wsm-status-dot.wsm-online {
+  background: var(--foreground);
+}
+
+.wsm-status-dot.wsm-offline {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}
+
+.wsm-model-name {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  color: var(--foreground);
+}
+
+/* ---------- Access State Banner ---------- */
+.wsm-access-state {
+  max-width: var(--container-max);
+  margin: var(--space-8) auto 0;
+  padding: var(--space-6);
+  width: calc(100% - var(--wsm-padding-h) * 2);
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+
+.wsm-access-state h2 {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 500;
+  margin-bottom: var(--space-2);
+}
+
+.wsm-access-state p {
+  color: var(--muted-foreground);
+  max-width: var(--measure);
+  margin: 0 auto var(--space-4);
+}
+
+/* ---------- Mobile Navigation Bar ---------- */
+.wsm-mobile-nav {
+  display: none;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--wsm-padding-h);
+  border-bottom: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.85);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.wsm-mobile-nav:not([hidden]) {
+  display: flex;
+}
+
+.wsm-mobile-title {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+/* ---------- Colunas Responsivas ---------- */
+.wsm-columns-container {
+  display: grid;
+  flex: 1;
+  max-width: var(--container-max);
+  width: 100%;
+  margin: 0 auto;
+  padding: var(--space-6) var(--wsm-padding-h);
+  gap: var(--wsm-col-gap);
+  box-sizing: border-box;
+}
+
+/* >= 1100px: 3 colunas */
+@media (min-width: 1100px) {
+  .wsm-columns-container {
+    grid-template-columns: 290px 360px minmax(0, 1fr);
+  }
+  .wsm-col {
+    display: flex !important;
+    flex-direction: column;
+    min-width: 0;
+  }
+}
+
+/* 700px - 1099px: 2 colunas */
+@media (min-width: 700px) and (max-width: 1099px) {
+  .wsm-columns-container {
+    grid-template-columns: 320px minmax(0, 1fr);
+  }
+  body[data-view="patients"] .wsm-col--patients {
+    display: flex;
+  }
+  body[data-view="patients"] .wsm-col--sessions {
+    display: none;
+  }
+  body[data-view="patients"] .wsm-col--detail {
+    display: flex;
+  }
+
+  body[data-view="sessions"] .wsm-col--patients {
+    display: none;
+  }
+  body[data-view="sessions"] .wsm-col--sessions {
+    display: flex;
+  }
+  body[data-view="sessions"] .wsm-col--detail {
+    display: flex;
+  }
+
+  body[data-view="detail"] .wsm-col--patients {
+    display: none;
+  }
+  body[data-view="detail"] .wsm-col--sessions {
+    display: flex;
+  }
+  body[data-view="detail"] .wsm-col--detail {
+    display: flex;
+  }
+}
+
+/* < 700px: 1 coluna */
+@media (max-width: 699px) {
+  .wsm-columns-container {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--space-4) var(--wsm-padding-h);
+  }
+  body[data-view="patients"] .wsm-col--patients {
+    display: flex;
+  }
+  body[data-view="patients"] .wsm-col--sessions,
+  body[data-view="patients"] .wsm-col--detail {
+    display: none;
+  }
+
+  body[data-view="sessions"] .wsm-col--sessions {
+    display: flex;
+  }
+  body[data-view="sessions"] .wsm-col--patients,
+  body[data-view="sessions"] .wsm-col--detail {
+    display: none;
+  }
+
+  body[data-view="detail"] .wsm-col--detail {
+    display: flex;
+  }
+  body[data-view="detail"] .wsm-col--patients,
+  body[data-view="detail"] .wsm-col--sessions {
+    display: none;
+  }
+}
+
+.wsm-col {
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.wsm-col-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* ---------- Coluna 1: Pacientes ---------- */
+.wsm-search-wrap {
+  position: relative;
+}
+
+.wsm-patient-list-wrap {
+  overflow-y: auto;
+  max-height: calc(100vh - 250px);
+  padding: var(--space-1);
+}
+
+.wsm-patient-item {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--space-3) var(--space-4);
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  border-radius: var(--radius-lg);
+  min-height: 48px;
+  position: relative;
+  transition: background-color 0.2s ease;
+}
+
+.wsm-patient-item + .wsm-patient-item {
+  border-top: 1px solid;
+  border-image: var(--hairline-fade) 1;
+}
+
+.wsm-patient-item:hover {
+  background: var(--accent);
+}
+
+.wsm-patient-item[aria-current="page"] {
+  background: radial-gradient(130% 100% at 28% 14%, rgba(255,255,255,.22) 0%, rgba(255,255,255,.06) 40%, rgba(255,255,255,0) 70%), linear-gradient(160deg, rgba(26,26,26,.9) 0%, rgba(26,26,26,.82) 100%);
+  color: rgba(255, 255, 255, 0.95);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.18), 0 1px 2px rgba(0,0,0,.10), 0 3px 8px -2px rgba(0,0,0,.18);
+}
+
+.wsm-patient-name {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.wsm-patient-item[aria-current="page"] .wsm-patient-name {
+  color: #ffffff;
+}
+
+.wsm-patient-slug {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  color: var(--muted-foreground);
+  margin-top: 2px;
+}
+
+.wsm-patient-item[aria-current="page"] .wsm-patient-slug {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ---------- Coluna 2: Consultas ---------- */
+.wsm-sessions-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  overflow-y: auto;
+  max-height: calc(100vh - 200px);
+}
+
+.wsm-session-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  background: var(--card);
+}
+
+.wsm-session-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.wsm-session-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.wsm-session-date {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+.wsm-session-folder {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted-foreground);
+  word-break: break-all;
+}
+
+.wsm-session-source-info {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 13px;
+  color: var(--muted-foreground);
+}
+
+.wsm-session-source-info .dg-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.wsm-session-runs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.wsm-run-pill {
+  height: 2rem;
+  padding: 0 var(--space-3);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  border: 0;
+}
+
+.wsm-run-pill .dg-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.wsm-run-pill:is([data-status="errored"], [data-status="failed"], [data-status="terminated"]) {
+  color: var(--destructive);
+}
+
+.wsm-session-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 1px solid;
+  border-image: var(--hairline-fade) 1;
+}
+
+/* ---------- Coluna 3: Run / Documentos ---------- */
+.wsm-docs-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  overflow-y: auto;
+}
+
+.wsm-run-section {
+  margin-bottom: var(--space-4);
+}
+
+.wsm-progress-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.wsm-progress-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.wsm-stepper {
+  margin: var(--space-2) 0;
+}
+
+.wsm-step-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.wsm-step-desc {
+  font-size: 13px;
+  color: var(--muted-foreground);
+}
+
+.wsm-error-box {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--background);
+  box-shadow: var(--sunken);
+}
+
+.wsm-error-box .dg-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.wsm-error-text {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--destructive);
+  line-height: 1.5;
+}
+
+/* Document Cards */
+.wsm-doc-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.wsm-doc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.wsm-doc-title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.3;
+}
+
+.wsm-doc-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.wsm-doc-content {
+  font-family: var(--font-sans);
+  font-size: 15.5px;
+  line-height: 1.7;
+  font-weight: 300;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-width: var(--measure);
+  color: var(--foreground);
+  margin-top: var(--space-2);
+}
+
+.wsm-not-applicable-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.wsm-not-applicable-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.wsm-not-applicable-pill {
+  height: 2rem;
+  font-size: 14px;
+}
+
+/* Details Mono Tables & Classification */
+.wsm-details-block {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+
+.wsm-details-block summary {
+  padding: var(--space-4) var(--space-6);
+  font-family: var(--font-serif);
+  font-size: 16px;
+  cursor: pointer;
+  outline: none;
+}
+
+.wsm-details-content {
+  padding: 0 var(--space-6) var(--space-5);
+}
+
+.wsm-mono-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.wsm-mono-table th,
+.wsm-mono-table td {
+  padding: var(--space-2) var(--space-3);
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.wsm-mono-table th {
+  color: var(--muted-foreground);
+  font-weight: 500;
+}
+
+.wsm-json-pre {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-all;
+  max-height: 320px;
+  overflow-y: auto;
+  color: var(--foreground);
+}
+
+/* ---------- Mensagens vazias e carregamento ---------- */
+.wsm-empty-msg,
+.wsm-loading-msg {
+  padding: var(--space-8) var(--space-4);
+  text-align: center;
+  color: var(--muted-foreground);
+  font-size: 15px;
+}
+
+/* ---------- Rodapé ---------- */
+.wsm-footer {
+  margin-top: auto;
+  padding: var(--space-8) var(--wsm-padding-h);
+  text-align: center;
+  border-top: 1px solid;
+  border-image: var(--hairline-fade) 1;
+}
+
+.wsm-footer-credit {
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+
+/* Screen reader only */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Ajustes sem estilo inline (CSP) ---------- */
+.wsm-access-notch {
+  margin: 0 auto var(--space-4);
+}
+
+.wsm-patient-name {
+  margin-top: var(--space-1);
+  color: var(--foreground);
+}
+
+.wsm-btn-icon .dg-icon,
+.wsm-access-state .dg-btn .dg-icon {
+  width: 18px;
+  height: 18px;
+}
+
+@media (max-width: 699px) {
+  .wsm-run-pill { height: 2.75rem; }
+}

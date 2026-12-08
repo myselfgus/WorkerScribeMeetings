@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WSM — Dr. Gustavo Mendes e Silva</title>
+  <link rel="stylesheet" href="/app/tokens.css">
+  <link rel="stylesheet" href="/app/materials.css">
+  <link rel="stylesheet" href="/app/fonts.css">
+  <link rel="stylesheet" href="/app/app.css">
+  <link rel="stylesheet" href="/app/whitespace.css">
+</head>
+<body>
+  <!-- Fundo Atmosfera com três nuvens e grão -->
+  <div class="dg-atmos wsm-layout" aria-hidden="false">
+    <div class="dg-atmos__cloud dg-atmos__cloud--1" aria-hidden="true"></div>
+    <div class="dg-atmos__cloud dg-atmos__cloud--2" aria-hidden="true"></div>
+    <div class="dg-atmos__cloud dg-atmos__cloud--3" aria-hidden="true"></div>
+    <div class="dg-atmos__grain" aria-hidden="true"></div>
+
+    <div class="dg-atmos__content wsm-shell">
+      <!-- Header do sistema -->
+      <header class="dg-header" role="banner">
+        <div class="dg-header__inner">
+          <div class="wsm-brand-wrap">
+            <a href="/app" class="dg-brand" id="brand-link"><img class="brand-mark" src="/app/logo-ink.png" alt="" width="28" height="28">Dr. Gustavo Mendes e Silva</a>
+          </div>
+          <div class="wsm-header-meta">
+            <span class="wsm-service-label">Documentação de consultas</span>
+            <div class="dg-pill dg-glass wsm-status-pill" id="service-pill" role="status" aria-live="polite">
+              <span class="wsm-status-dot" id="service-dot" aria-hidden="true"></span>
+              <span class="wsm-model-name" id="service-model">Conectando…</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Mensagens de tela / Erros de Acesso -->
+      <div id="access-banner" class="wsm-access-state" hidden role="alert" aria-live="assertive"></div>
+
+      <!-- Barra de navegação móvel / Voltar (<1100px) -->
+      <nav id="mobile-nav" class="wsm-mobile-nav" aria-label="Navegação de telas" hidden>
+        <button type="button" class="dg-btn dg-btn--glass dg-glass dg-size-sm dg-press" id="btn-back" aria-label="Voltar para a tela anterior">
+          <span class="wsm-btn-icon" id="back-icon" aria-hidden="true"></span>
+          <span id="back-label">Voltar</span>
+        </button>
+        <span class="wsm-mobile-title" id="mobile-view-title">Pacientes</span>
+      </nav>
+
+      <!-- Miolo da aplicação: 3 colunas -->
+      <div class="wsm-columns-container">
+        <!-- Coluna 1: Pacientes -->
+        <aside class="wsm-col wsm-col--patients" id="col-patients" aria-label="Seletor de Pacientes">
+          <div class="wsm-col-header">
+            <span class="dg-eyebrow">PACIENTES</span>
+          </div>
+
+          <div class="wsm-search-wrap">
+            <input type="search" class="dg-field" id="patient-search" placeholder="Buscar paciente por nome ou slug…" aria-label="Buscar paciente">
+          </div>
+
+          <div class="dg-faq-list wsm-patient-list-wrap" id="patient-list" role="listbox" aria-label="Lista de pacientes">
+            <div class="wsm-loading-msg" id="patients-loading">Carregando pacientes…</div>
+          </div>
+        </aside>
+
+        <!-- Coluna 2: Consultas -->
+        <section class="wsm-col wsm-col--sessions" id="col-sessions" aria-label="Consultas do paciente" aria-hidden="true">
+          <div class="wsm-col-header">
+            <div>
+              <span class="dg-eyebrow">CONSULTAS</span>
+              <h2 class="dg-h3 dg-h3--sm" id="selected-patient-title">Selecione um paciente</h2>
+            </div>
+          </div>
+
+          <div class="wsm-sessions-list" id="sessions-list" role="region" aria-label="Lista de consultas">
+            <div class="wsm-empty-msg" id="sessions-empty">Escolha um paciente na lista para ver as consultas gravadas.</div>
+          </div>
+        </section>
+
+        <!-- Coluna 3: Run / Documentos -->
+        <main class="wsm-col wsm-col--detail" id="col-detail" aria-label="Documentação e Execução" aria-hidden="true">
+          <div class="wsm-col-header">
+            <div>
+              <span class="dg-eyebrow">DOCUMENTAÇÃO</span>
+              <h2 class="dg-h3 dg-h3--sm" id="detail-title">Documentos da consulta</h2>
+            </div>
+          </div>
+
+          <!-- Status do Run / Etapas -->
+          <section id="run-progress-section" class="wsm-run-section" hidden aria-label="Progresso da geração de documentos">
+            <div class="dg-paper dg-paper--pad wsm-progress-card">
+              <div class="wsm-progress-header">
+                <span class="dg-step-badge" id="run-badge">STATUS</span>
+                <span class="dg-index" id="run-id-display"></span>
+              </div>
+
+              <!-- Etapas NovoCOR -->
+              <div class="dg-steps wsm-stepper" id="run-steps" role="list">
+                <div class="dg-step" id="step-1" role="listitem">
+                  <div class="dg-step__num">1</div>
+                  <div class="wsm-step-content">
+                    <strong>Transcrição enviada ao modelo</strong>
+                    <p class="dg-text wsm-step-desc">A transcrição da consulta é enviada como texto.</p>
+                  </div>
+                </div>
+                <div class="dg-step" id="step-2" role="listitem">
+                  <div class="dg-step__num">2</div>
+                  <div class="wsm-step-content">
+                    <strong>Agents trabalhando ao mesmo tempo</strong>
+                    <p class="dg-text wsm-step-desc">Nota SOAP, prescrições, atestados e demais documentos ao mesmo tempo.</p>
+                  </div>
+                </div>
+                <div class="dg-step" id="step-3" role="listitem">
+                  <div class="dg-step__num">3</div>
+                  <div class="wsm-step-content">
+                    <strong>Documentos gravados</strong>
+                    <p class="dg-text wsm-step-desc">Os textos ficam na pasta da consulta.</p>
+                  </div>
+                </div>
+                <div class="dg-step" id="step-4" role="listitem">
+                  <div class="dg-step__num">4</div>
+                  <div class="wsm-step-content">
+                    <strong>Concluído</strong>
+                    <p class="dg-text wsm-step-desc">Pronto para ler, copiar e baixar.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Mensagem de erro se falhou -->
+              <div id="run-error-box" class="wsm-error-box" hidden role="alert"></div>
+            </div>
+          </section>
+
+          <!-- Resultado dos documentos -->
+          <div id="documents-container" class="wsm-docs-container">
+            <div class="wsm-empty-msg" id="detail-empty">Nenhum run ou consulta selecionada.</div>
+          </div>
+        </main>
+      </div>
+
+      <!-- Live region para feedbacks de cópia e acessibilidade -->
+      <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+      <!-- Rodapé com crédito obrigatório -->
+      <footer class="wsm-footer" role="contentinfo">
+        <p class="dg-index wsm-footer-credit">Ícones: Solar, por 480 Design (CC BY 4.0)</p>
+      </footer>
+    </div>
+  </div>
+
+  <script type="module" src="/app/app.js"></script>
+</body>
+</html>

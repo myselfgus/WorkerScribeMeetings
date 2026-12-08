@@ -1,0 +1,109 @@
+{
+  "name": "wsm",
+  "main": "src/index.ts",
+  "account_id": "definido-na-implantacao",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "workers_dev": false,
+  "routes": [
+    {
+      "pattern": "wsm.exemplo.dev",
+      "custom_domain": true
+    }
+  ],
+  "preview_urls": false,
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "invocation_logs": false
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    }
+  },
+  "r2_buckets": [
+    {
+      "binding": "BUCKET",
+      "bucket_name": "wai-bucket"
+    }
+  ],
+  // Workers AI: Clef decide quais documentos aconteceram na consulta.
+  "ai": { "binding": "AI" },
+  "agent_memory": [
+    {
+      "binding": "MEMORY",
+      "namespace": "wsm-patients"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "ScribeAgent",
+        "class_name": "ScribeAgent"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "ScribeAgent"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "name": "wsm-documentation",
+      "binding": "WSM_WORKFLOW",
+      "class_name": "MeetingWorkflow"
+    }
+  ],
+  "rules": [
+    {
+      "type": "Text",
+      "globs": [
+        "**/*.md"
+      ],
+      "fallthrough": true
+    }
+  ],
+  "keep_names": true,
+  "secrets_store_secrets": [
+    {
+      "binding": "GEMINI_API_KEY",
+      "store_id": "ceac8411b530490b9b473ad7de81f45b",
+      "secret_name": "GEMINI_API_KEY"
+    },
+    {
+      "binding": "GCP_SERVICE_ACCOUNT",
+      "store_id": "ceac8411b530490b9b473ad7de81f45b",
+      "secret_name": "GCP_SERVICE_ACCOUNT"
+    }
+  ],
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "vars": {
+    "GEMINI_API_BASE": "https://aiplatform.googleapis.com",
+    "GEMINI_MODEL": "models/gemini-4-hydrogen",
+    "GEMINI_THINKING_LEVEL": "medium",
+    "ACCESS_AUD": "",
+    "ACCESS_TEAM_DOMAIN": "https://voither.cloudflareaccess.com",
+    "GCP_PROJECT_ID": "zerozero44",
+    "GCS_BUCKET": "zerozero44-audio"
+  },
+  "minify": false,
+  "services": [
+    {
+      "binding": "LCC",
+      "service": "lcc",
+      "entrypoint": "LccRPC"
+    }
+  ]
+}

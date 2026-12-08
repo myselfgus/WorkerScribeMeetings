@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <title>Documentar consulta | WSM</title>
+  <link rel="icon" href="/app/logo-ink.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <div class="brand-row">
+        <a class="brand" href="/">
+          <img src="/app/logo-ink.png" alt="WSM" width="28" height="28" class="brand-logo">
+          <span>WSM</span>
+        </a>
+        <span class="badge" id="source-badge">wai-bucket · patients/</span>
+      </div>
+      <h1>Documentar consulta</h1>
+      <p class="lede">Abra a pasta de um paciente para gerar notas clínicas SOAP, prescrições, atestados e relatórios a partir da transcrição da consulta.</p>
+    </header>
+
+    <!-- PAINEL 1: PACIENTE (COMBOBOX COM LISTA SUSPENSA) -->
+    <section class="panel" id="patient-panel">
+      <div class="panel-header-row">
+        <h2 id="patient-title">Paciente</h2>
+        <span id="patient-count-badge" class="badge-subtle">Carregando…</span>
+      </div>
+      <div class="combo">
+        <input id="patient" type="text" autocomplete="off" autocapitalize="words" spellcheck="false"
+          placeholder="Buscar ou escolher um paciente na lista suspensa"
+          aria-labelledby="patient-title" aria-controls="patient-suggest" aria-autocomplete="list">
+        <ul id="patient-suggest" class="suggest" role="listbox" hidden></ul>
+      </div>
+      <p class="hint" id="patient-hint">Comece a digitar o nome ou clique no campo para abrir a lista suspensa de pacientes.</p>
+    </section>
+
+    <!-- PAINEL 2: CONSULTA (APARECE APÓS ESCOLHER O PACIENTE) -->
+    <section class="panel" id="consulta-panel" hidden>
+      <div class="panel-header-row">
+        <h2 id="consulta-title">Consultas do Paciente</h2>
+        <button type="button" class="btn-link" id="btn-change-patient">Trocar paciente</button>
+      </div>
+      <ul id="consulta-list" class="choices"></ul>
+      <p class="hint" id="consulta-hint"></p>
+    </section>
+
+    <!-- PAINEL 3: ARTEFATOS E DOCUMENTOS -->
+    <section class="panel" id="docs-panel" hidden>
+      <div class="panel-header-row">
+        <h2 id="docs-title">Documentos da Consulta</h2>
+        <span id="docs-status-badge" class="badge">Pendente</span>
+      </div>
+
+      <!-- Card com a transcrição e ação principal -->
+      <div class="artifact-card" id="card-action">
+        <div class="artifact-top">
+          <span class="artifact-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+          </span>
+          <div class="artifact-meta-title">
+            <span class="artifact-tag">TRANSCRIÇÃO DA CONSULTA</span>
+            <h3 id="text-filename" class="artifact-name">Nenhuma transcrição selecionada</h3>
+          </div>
+          <span id="text-size-pill" class="pill">-</span>
+        </div>
+        <p id="text-desc" class="artifact-desc">Lendo a transcrição da consulta…</p>
+        <div class="artifact-footer" id="text-actions">
+          <button type="button" class="btn-primary" id="btn-generate">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <span>Gerar documentos</span>
+          </button>
+          <button type="button" class="btn-secondary" id="btn-regenerate" hidden>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 21h5v-5"/></svg>
+            <span>Regerar</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Barra de progresso -->
+      <div id="progress-box" class="progress-card" hidden>
+        <div class="progress-header">
+          <span class="progress-title" id="progress-status-text">Processando com Gemini 3.8 Flash…</span>
+          <span class="progress-step-count" id="progress-step-text">Etapa 1 de 4</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-bar" id="progress-fill"></div>
+        </div>
+        <div class="progress-steps" id="progress-steps-list">
+          <span class="step-dot" id="dot-1">Classificação</span>
+          <span class="step-dot" id="dot-2">Nota Clínica</span>
+          <span class="step-dot" id="dot-3">Documentos</span>
+          <span class="step-dot" id="dot-4">Persistência</span>
+        </div>
+      </div>
+
+      <!-- Lista de documentos gerados -->
+      <div id="docs-output" class="docs-output" hidden>
+        <div class="docs-tabs" id="docs-tabs" role="tablist"></div>
+        <div id="docs-content" class="docs-content"></div>
+      </div>
+    </section>
+  </main>
+
+  <p class="sr-only" id="live-announcer" aria-live="polite"></p>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
